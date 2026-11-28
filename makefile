@@ -1,6 +1,6 @@
 Dice.class: Dice.java
 	javac -g Dice.java
 testDice: Dice.class
-	Java Dice
+	java Dice
 clean: 
 	rm *.class

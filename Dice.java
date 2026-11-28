@@ -1,7 +1,5 @@
 import java.util.*;
 import java.lang.*;
-
-//for testing only
 import java.io.*;
 
 public class Dice {
@@ -9,15 +7,16 @@ public class Dice {
 
   public static void main(String[] args){
     Dice dice = new Dice();
-    dice.tester();
   }// end main
 
-  public Dice(){
+  public void getInfo(){
     Scanner sc = new Scanner(System.in);
     boolean keepGoing = true;
+    int result;
     try {
       System.out.print("How Many Dice to Roll: ");
-      setDiceNum(sc.nextLine());
+      result = sc.nextInt();
+      this.setDiceNum(result);
       System.out.println();
       System.out.println("What type of dice?");
       System.out.println("20) d20");
@@ -27,10 +26,12 @@ public class Dice {
       System.out.println("4) d4");
       System.out.println("2) d2");
       System.out.print("or type any number for a custom dice roll...");
-      setDiceType(sc.nextLine());
+      result = sc.nextInt();
+      this.setDiceType(result);
       System.out.println();
       System.out.print("Please enter modifier (0 for no modifier): ");
-      setModifier(sc.nextLine());
+      result = sc.nextInt();
+      this.setModifier(result);
       System.out.println();
     } catch (Exception e){
       System.out.println(e.getMessage());
@@ -38,13 +39,24 @@ public class Dice {
   }// end construct
   
 
-  public Dice(int numOfDice, int dice, int modifier){
-
+  public void getInfo(int numOfDice, int dice, int modifier){
+    this.setDiceNum(numOfDice);
+    this.setDiceType(dice);
+    this.setModifier(modifier);
   }// end alt construct
 
 
   public int roll(){
-
+    Random rand = new Random();
+    int sum = 0;
+    int result;
+    for (int i = 1; i <= this.numOfDice; i++){
+      result = rand.nextInt((this.dice - 1) + 1) + 1;
+      System.out.println("Result " + i + " is " + result);
+      sum += result;
+    }// end for
+    sum += this.modifier;
+    return sum;
   }// end roll
 
   public void setDiceNum(int numOfDice){
@@ -56,10 +68,27 @@ public class Dice {
   }// end getDiceNum
 
   public void setDiceType(int dice){
+    this.dice = dice;
+  }// end setDiceType
 
-    
+  public int getDiceType(){
+    return this.dice;
+  }// end getDiceType
+
+  public void setModifier(int modifier){
+    this.modifier = modifier;
+  }// end setModifier
+
+  public int getModifier(){
+    return this.modifier;
+  }// end getModifier
  
   //TESTING CLASS ONLY
-
+/*  public void tester(){
+    this.getInfo();
+    System.out.println(this.roll());
+    this.getInfo(5, 20, 3);
+    System.out.println(this.roll()); */
+  }// end tester
 }// end Dice
 
