@@ -7,6 +7,7 @@ public class Dice {
 
   public static void main(String[] args){
     Dice dice = new Dice();
+   /* dice.tester();*/
   }// end main
 
   public void getInfo(){
@@ -33,6 +34,7 @@ public class Dice {
       result = sc.nextInt();
       this.setModifier(result);
       System.out.println();
+      this.roll();
     } catch (Exception e){
       System.out.println(e.getMessage());
     }// end try catch
@@ -46,7 +48,7 @@ public class Dice {
   }// end alt construct
 
 
-  public int roll(){
+  public void roll(){
     Random rand = new Random();
     int sum = 0;
     int result;
@@ -55,8 +57,9 @@ public class Dice {
       System.out.println("Result " + i + " is " + result);
       sum += result;
     }// end for
+    System.out.println(sum + " + " + this.modifier);
     sum += this.modifier;
-    return sum;
+    System.out.println("Total: " + sum);
   }// end roll
 
   public void setDiceNum(int numOfDice){
@@ -86,9 +89,7 @@ public class Dice {
   //TESTING CLASS ONLY
 /*  public void tester(){
     this.getInfo();
-    System.out.println(this.roll());
-    this.getInfo(5, 20, 3);
-    System.out.println(this.roll()); */
+    this.getInfo(5, 20, 3); */
   }// end tester
 }// end Dice
 
