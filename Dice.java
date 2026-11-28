@@ -45,6 +45,7 @@ public class Dice {
     this.setDiceNum(numOfDice);
     this.setDiceType(dice);
     this.setModifier(modifier);
+    this.roll();
   }// end alt construct
 
 
@@ -59,7 +60,10 @@ public class Dice {
     }// end for
     System.out.println(sum + " + " + this.modifier);
     sum += this.modifier;
+    System.out.println();
+    System.out.println();
     System.out.println("Total: " + sum);
+    System.out.println();
   }// end roll
 
   public void setDiceNum(int numOfDice){
@@ -89,7 +93,7 @@ public class Dice {
   //TESTING CLASS ONLY
 /*  public void tester(){
     this.getInfo();
-    this.getInfo(5, 20, 3); */
-  }// end tester
+    this.getInfo(5, 20, 3); 
+  }// end tester*/
 }// end Dice
 

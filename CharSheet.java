@@ -9,7 +9,7 @@ public abstract class CharSheet implements HasMenu, Serializable {
     boolean success = false;
     System.out.print("Please enter character name: ");
     String userInput = sc.nextLine();
-    if (userInput.equals(this.charName){
+    if (userInput.equals(this.charName)){
       success = true;
     }// end if
     return success;
@@ -17,13 +17,13 @@ public abstract class CharSheet implements HasMenu, Serializable {
 
   public boolean chooseSheet(String charName){
     boolean success = false;
-    if (charName.equals(this.charName){
+    if (charName.equals(this.charName)){
       success = true;
     }// end if
     return success;
   }// end chooseSheet alt
 
-  public void setCharName(charName){
+  public void setCharName(String charName){
     this.charName = charName;
   }//end setCharName
 
@@ -31,6 +31,6 @@ public abstract class CharSheet implements HasMenu, Serializable {
     return this.charName;
   }// end getCharName
 
-  public abstract String getCharInfo();
+  public abstract void getCharInfo();
 
 }// end CharSheet
