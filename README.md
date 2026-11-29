@@ -9,7 +9,7 @@ classDiagram
         + start() void
     }
     class Dice{
-        <<Serializable>>
+        <<serializable>>
         - numOfDice: int
         - dice: int
         - modifier: int
@@ -25,8 +25,7 @@ classDiagram
         + getModifier() int
     }
     class CharSheet{
-        <<abstract>>
-        <<Serializable>>
+        <<abstract/serializable>>
         - charName: String
         + chooseSheet() void
         + chooseSheet(charName) void
