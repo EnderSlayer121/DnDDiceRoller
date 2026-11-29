@@ -45,12 +45,12 @@ public class Dice {
     this.setDiceNum(numOfDice);
     this.setDiceType(dice);
     this.setModifier(modifier);
-    this.roll();
-    return 0;
+    int total = this.roll();
+    return total;
   }// end alt construct
 
 
-  public void roll(){
+  public int roll(){
     Random rand = new Random();
     int sum = 0;
     int result;
@@ -65,6 +65,7 @@ public class Dice {
     System.out.println();
     System.out.println("Total: " + sum);
     System.out.println();
+    return sum;
   }// end roll
 
   public void setDiceNum(int numOfDice){

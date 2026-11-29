@@ -10,8 +10,8 @@ public class DiceRoller implements HasMenu {
   }// end main
 
   public DiceRoller(){
-    this.loadSampleCharacters();
-    this.saveCharacters();
+    //this.loadSampleCharacters();
+    //this.saveCharacters();
     this.loadCharacters();
     this.start();
     this.saveCharacters();
@@ -46,6 +46,7 @@ public class DiceRoller implements HasMenu {
         this.dice.getInfo();
       } else if (userChoice.equals("2")){
         System.out.println("Choose Character: ");
+        this.listCharacters();
         this.chooseCharacter();
       } else if (userChoice.equals("3")){
         System.out.println("Create a Character: ");
@@ -76,15 +77,19 @@ public class DiceRoller implements HasMenu {
     System.out.print("Character Name: ");
     String charName = sc.nextLine();
     Character currentCharacter = null;
+    Character charFound = null;
+    boolean found = false;
     for (Character character: characters){
-      if (Character.chooseSheet(charName)){
-        currentCharacter = character;
+      currentCharacter = character;
+      if (currentCharacter.chooseSheet(charName)){
+        found = true;
+	charFound = currentCharacter;
       }// end if
     }// end for
-    if (currentCharacter == null){
+    if (!found){
       System.out.println("Character Not Found");
     } else {
-      currentCharacter.start();
+      charFound.start();
     }// end if
   }// end chooseCharacter
 
@@ -124,9 +129,10 @@ public class DiceRoller implements HasMenu {
     Character currentCharacter = null;
     int index = 0;
     for (Character character: characters){
-      if (!Character.chooseSheet(charName)){
+      currentCharacter = character;
+      if (!currentCharacter.chooseSheet(charName)){
         index += 1;
-        currentCharacter = character;
+        currentCharacter = null;
       }// end if
     }// end for
     if (currentCharacter == null){
@@ -145,6 +151,7 @@ public class DiceRoller implements HasMenu {
       Oout.writeObject(characters);
       Oout.close();
       fout.close();
+      System.out.println("Save");
     } catch (Exception e){
       System.out.println(e.getMessage());
     }// end try catch
@@ -154,9 +161,10 @@ public class DiceRoller implements HasMenu {
     try {
       FileInputStream fin = new FileInputStream("Characters.dat");
       ObjectInputStream Oin = new ObjectInputStream(fin);
-      customers = (CharacterList)Oin.readObject();
+      characters = (CharacterList)Oin.readObject();
       Oin.close();
       fin.close();
+      System.out.println("Load");
     } catch (Exception e){
       System.out.println(e.getMessage());
     }// end try catch
