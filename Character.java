@@ -3,7 +3,7 @@ import java.io.*;
 
 public class Character extends CharSheet {
   Dice dice = new Dice();
-  int STR, DEX, CON, INT, WIS, CHA;
+  int STR, DEX, CON, INT, WIS, CHA, profMod;
 
   public static void main (String[] args){
     Character c = new Character();
@@ -21,6 +21,7 @@ public class Character extends CharSheet {
     this.INT = 8;
     this.WIS = 16;
     this.CHA = 14;
+    this.profMod = 4;
   }// end Character
 
   public Character(String charName){
@@ -31,9 +32,10 @@ public class Character extends CharSheet {
     this.INT = this.dice.getInfo(3, 6, 0);
     this.WIS = this.dice.getInfo(3, 6, 0);
     this.CHA = this.dice.getInfo(3, 6, 0);
+    this.profMod = 2;
   }// end Character alt
 
-  public Character(String charName, int STR, int DEX, int CON, int INT, int WIS, int CHA){
+  public Character(String charName, int STR, int DEX, int CON, int INT, int WIS, int CHA, int profMod){
     this.charName = charName;
     this.STR = STR;
     this.DEX = DEX;
@@ -41,6 +43,7 @@ public class Character extends CharSheet {
     this.INT = INT;
     this.WIS = WIS;
     this.CHA = CHA;
+    this.profMod = profMod;
   }// end Character alt 2
 
   public void getCharInfo(){
@@ -51,6 +54,7 @@ public class Character extends CharSheet {
     System.out.println("INT: " + this.INT);
     System.out.println("WIS: " + this.WIS);
     System.out.println("CHA: " + this.CHA);
+    System.out.println("Profiency Mod: " + this.profMod);
   }// end getCharInfo
 
   public void start(){
@@ -103,7 +107,7 @@ public class Character extends CharSheet {
         System.out.println("Ability Roll: ");
         this.abilityRoll(result);
       } else if (userChoice.equals("3")){
-        System.out.println("Roll Dice: ");
+	System.out.println("Dice Roll: ");
         this.dice.getInfo();
       } else if (userChoice.equals("4")){
         System.out.println("Update Character: ");
@@ -134,7 +138,23 @@ public class Character extends CharSheet {
   }// end menu
 
   public void saveRoll(String save){
-    int saveRoll, modifier;
+    int saveRoll;
+    int modifier = 0;
+    Scanner sc = new Scanner(System.in);
+    boolean keepGoing = true;
+    while (keepGoing){
+      System.out.print("Are you proficient? y/n: ");
+      String result = sc.nextLine();
+      if (result.equals("y")){
+        modifier = this.profMod;
+	keepGoing = false;
+      } else if (result.equals("n")){
+        modifier = 0;
+	keepGoing = false;
+      } else {
+        System.out.println("Error. Invalid Input.");
+      }// end if
+    }// end while
     if (save.equals("0")){
       saveRoll = this.STR;
     } else if (save.equals("1")){
@@ -151,27 +171,43 @@ public class Character extends CharSheet {
       saveRoll = 0;
     } // end if
     if (saveRoll == 8 || saveRoll == 9){
-      modifier = -1;
+      modifier += -1;
     } else if (saveRoll == 10 || saveRoll == 11){
-      modifier = 0;
+      modifier += 0;
     } else if (saveRoll == 12 || saveRoll == 13){
-      modifier = 1;
+      modifier += 1;
     } else if (saveRoll == 14 || saveRoll == 15){
-      modifier = 2;
+      modifier += 2;
     } else if (saveRoll == 16 || saveRoll == 17){
-      modifier = 3;
+      modifier += 3;
     } else if (saveRoll == 18 || saveRoll == 19){
-      modifier = 4;
+      modifier += 4;
     } else if (saveRoll == 20){
-      modifier = 5;
+      modifier += 5;
     } else {
-      modifier = 0;
+      modifier += 0;
     }// end if
     this.dice.getInfo(1, 20, modifier);
   }// end saveRoll
 
   public void abilityRoll(int ability){
-    int statRoll, modifier;
+    int statRoll;
+    int modifier = 0;
+    Scanner sc = new Scanner(System.in);
+    boolean keepGoing = true;
+    while (keepGoing){
+      System.out.print("Are you proficient? y/n: ");
+      String result = sc.nextLine();
+      if (result.equals("y")){
+        modifier = this.profMod;
+	keepGoing = false;
+      } else if (result.equals("n")){
+        modifier = 0;
+	keepGoing = false;
+      } else {
+        System.out.println("Error. Invalid Input.");
+      }// end if
+    }// end while
     if (ability == 0){
       statRoll = this.STR;
     } else if (ability >= 1 && ability <= 3){
@@ -186,21 +222,21 @@ public class Character extends CharSheet {
       statRoll = 0;
     }// end if
     if (statRoll == 8 || statRoll == 9){
-      modifier = -1;
+      modifier += -1;
     } else if (statRoll == 10 || statRoll == 11){
-      modifier = 0;
+      modifier += 0;
     } else if (statRoll == 12 || statRoll == 13){
-      modifier = 1;
+      modifier += 1;
     } else if (statRoll == 14 || statRoll == 15){
-      modifier = 2;
+      modifier += 2;
     } else if (statRoll == 16 || statRoll == 17){
-      modifier = 3;
+      modifier += 3;
     } else if (statRoll == 18 || statRoll == 19){
-      modifier = 4;
+      modifier += 4;
     } else if (statRoll == 20){
-      modifier = 5;
+      modifier += 5;
     } else {
-      modifier = 0;
+      modifier += 0;
     }// end if
     this.dice.getInfo(1, 20, modifier);
   }// end abilityRoll
@@ -220,13 +256,14 @@ public class Character extends CharSheet {
       System.out.println("5) INT stat");
       System.out.println("6) WIS stat");
       System.out.println("7) CHA stat");
-      System.out.print("0-7: ");
+      System.out.println("8) Proficiency Modifier");
+      System.out.print("0-8: ");
       result = sc.nextLine();
       if (result.equals("0")){
         keepGoing = false;
       } else if (result.equals("1")){
         this.updateName();
-      } else if (result.matches("(?i)2|3|4|5|6|7")){
+      } else if (result.matches("(?i)2|3|4|5|6|7|8")){
         this.updateStats(result);
       } else {
         System.out.println("Error, invalid input.");
@@ -256,6 +293,8 @@ public class Character extends CharSheet {
       this.updateWIS();
     } else if (index.equals("7")){
       this.updateCHA();
+    } else if (index.equals("8")){
+      this.updateProfMod();
     }// end if
   }// end updateStats
   
@@ -306,5 +345,13 @@ public class Character extends CharSheet {
     System.out.print("Please enter new CHA value: ");
     this.CHA = sc.nextInt();
   }// end updateCHA
+
+  public void updateProfMod(){
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Current Proficiency: " + this.profMod);
+    System.out.println();
+    System.out.print("Please enter new Proficiency value: ");
+    this.profMod = sc.nextInt();
+  }// end updateProfMod
 
 }// end Character

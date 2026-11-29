@@ -97,13 +97,15 @@ public class DiceRoller implements HasMenu {
     Scanner sc = new Scanner(System.in);
     System.out.print("Character Name: ");
     String charName = sc.nextLine();
+    System.out.println("Proficiency Modifier (number only): ");
+    int profMod = sc.nextInt();
     int STR = this.getStat("STR");
     int DEX = this.getStat("DEX");
     int CON = this.getStat("CON");
     int INT = this.getStat("INT");
     int WIS = this.getStat("WIS");
     int CHA = this.getStat("CHA");
-    characters.add(new Character(charName, STR, DEX, CON, INT, WIS, CHA));
+    characters.add(new Character(charName, STR, DEX, CON, INT, WIS, CHA, profMod));
   }// end addCharacter
 
   public int getStat(String stat){
