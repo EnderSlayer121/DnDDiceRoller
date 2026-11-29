@@ -24,31 +24,24 @@ public class Character extends CharSheet {
   }// end Character
 
   public Character(String charName){
-    Scanner sc = new Scanner(System.in);
     this.charName = charName;
-    this.STR = this.getStat("STR");
-    this.DEX = this.getStat("DEX");
-    this.CON = this.getStat("CON");
-    this.INT = this.getStat("INT");
-    this.WIS = this.getStat("WIS");
-    this.CHA = this.getStat("CHA");
+    this.STR = this.dice.getInfo(3, 6, 0);
+    this.DEX = this.dice.getInfo(3, 6, 0);
+    this.CON = this.dice.getInfo(3, 6, 0);
+    this.INT = this.dice.getInfo(3, 6, 0);
+    this.WIS = this.dice.getInfo(3, 6, 0);
+    this.CHA = this.dice.getInfo(3, 6, 0);
   }// end Character alt
 
-  public int getStat(String stat){
-    boolean keepGoing = true;
-    Scanner sc = new Scanner(System.in);
-    int result = 0;
-    while (keepGoing){
-      System.out.print("Please enter " + stat + " value (MIN 8, MAX 20): ");
-      result = sc.nextInt();
-      if (result >= 8){
-        if (result <= 20){
-          keepGoing = false;
-        }// end if
-      }// end if
-    }// end while
-    return result;
-  }// end getStat
+  public Character(String charName, int STR, int DEX, int CON, int INT, int WIS, int CHA){
+    this.charName = charName;
+    this.STR = STR;
+    this.DEX = DEX;
+    this.CON = CON;
+    this.INT = INT;
+    this.WIS = WIS;
+    this.CHA = CHA;
+  }// end Character alt 2
 
   public void getCharInfo(){
     System.out.println("Character: " + this.charName);

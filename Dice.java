@@ -41,11 +41,12 @@ public class Dice {
   }// end construct
   
 
-  public void getInfo(int numOfDice, int dice, int modifier){
+  public int getInfo(int numOfDice, int dice, int modifier){
     this.setDiceNum(numOfDice);
     this.setDiceType(dice);
     this.setModifier(modifier);
     this.roll();
+    return 0;
   }// end alt construct
 
 
