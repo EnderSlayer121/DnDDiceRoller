@@ -2,7 +2,7 @@ import java.util.*;
 import java.lang.*;
 import java.io.*;
 
-public class Dice {
+public class Dice implements Serializable{
   int numOfDice, dice, modifier;
 
   public static void main(String[] args){

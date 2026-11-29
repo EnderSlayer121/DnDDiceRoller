@@ -151,7 +151,6 @@ public class DiceRoller implements HasMenu {
       Oout.writeObject(characters);
       Oout.close();
       fout.close();
-      System.out.println("Save");
     } catch (Exception e){
       System.out.println(e.getMessage());
     }// end try catch
@@ -164,7 +163,6 @@ public class DiceRoller implements HasMenu {
       characters = (CharacterList)Oin.readObject();
       Oin.close();
       fin.close();
-      System.out.println("Load");
     } catch (Exception e){
       System.out.println(e.getMessage());
     }// end try catch
