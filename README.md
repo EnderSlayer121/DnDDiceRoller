@@ -9,15 +9,23 @@ classDiagram
         + start() void
     }
     class Dice{
+        <<serializable>>
         - numOfDice: int
         - dice: int
         - modifier: int
         + main() void
-        + Dice()
-        + Roll(numOfDice, dice, modifier) int
+        + getInfo() void
+        + getInfo(int numOfDice, int dice, int modifier) void
+        + roll() int
+        + setDiceNum(int numOfDice) void
+        + getDiceNum() int
+        + setDiceType(int dice) void
+        + getDiceType() int
+        + setModifier(int modifier) void
+        + getModifier() int
     }
     class CharSheet{
-        <<abstract>>
+        <<abstract/serializable>>
         - charName: String
         + chooseSheet() void
         + chooseSheet(charName) void
@@ -27,18 +35,25 @@ classDiagram
     }
     class Character{
         - dice: Dice
-        - int[] stats = new int[6]
-        - int profMod
-        - boolean[] statProf = new boolean[6]
+        - int STR, DEX, CON, INT, WIS, CHA, profMod
         + main() void
         + menu() String
         + start() void
         + Character()
-        + saveRoll(statIndex) void
-        + abilityRoll(statIndex) void
+        + Character(charName)
+        + Character(String charName, int STR, int DEX, int CON, int INT, int WIS, int CHA, int profMod)
+        + saveRoll(String save) void
+        + abilityRoll(int ability) void
         + updateCharacter() void
-        + setStats(statIndex) void
-        + getStats() String
+        + updateName() void
+        + updateStats() void
+        + updateSTR() void
+        + updateDEX() void
+        + updateCON() void
+        + updateINT() void
+        + updateWIS() void
+        + updateCHA() void
+        + updateProfMod() void
     }
     class DiceRoller{
         - dice: Dice
@@ -52,6 +67,8 @@ classDiagram
         + addCharacter() void
         + deleteCharacter() void
         + listCharacters() void
+        + chooseCharacters() void
+        + getStat(String stat) int
     }
 
     HasMenu --> CharSheet: implements
@@ -75,8 +92,15 @@ class Dice
 int numOfDice, dice, modifier
 ....................
 void main()
-Dice()
-int Roll(numOfDice, dice, modifier)
+void getInfo()
+void getInfo(numOfDice, dice, modifier)
+int roll()
+void setDiceNum(int numOfDice)
+int getDiceNum()
+void setDiceType(int dice)
+int getDiceType()
+void setModifier(int modifier)
+int getModifier()
 ```
 ## CharSheet
 ```
@@ -95,19 +119,26 @@ abstract String getCharInfo()
 ```
 ....................
 Dice dice
-int[] stats = new int[6]
-int profMod
-boolean[] statProf = new boolean[6]
+int STR, DEX, CON, INT, WIS, CHA, profMod
 ....................
 void main()
 Character()
+Character(charName)
+Character(String charName, int STR, int DEX, int CON, int INT, int WIS, int CHA, int profMod)
 String menu()
 void start()
-void saveRoll(statIndex)
-void abilityRoll(statIndex)
+void saveRoll(String save)
+void abilityRoll(int ability)
 void updateCharacter()
-String getStats()
-void setStats(statIndex)
+void updateName()
+void updateStats()
+void updateSTR()
+void updateDEX()
+void updateCON()
+void updateINT()
+void updateWIS()
+void updateCHA()
+void updateProfMod()
 ```
 ## DiceRoller
 ```
@@ -116,9 +147,12 @@ Dice dice
 ArrayList characters
 ....................
 void main()
+DiceRoller()
 String menu()
 void start()
 void loadSampleCharacters()
+void chooseCharacters()
+int getStat(String stat)
 void loadCharacters()
 void saveCharacters()
 void addCharacter()
