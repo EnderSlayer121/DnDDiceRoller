@@ -66,46 +66,68 @@ public class Character extends CharSheet {
       if (userChoice.equals("0")){
         keepGoing = false;
       } else if (userChoice.equals("1")){
-        System.out.println("Please Enter Your Saving Roll: ");
-        System.out.println("0) STR save");
-        System.out.println("1) DEX save");
-        System.out.println("2) CON save");
-        System.out.println("3) INT save");
-        System.out.println("4) WIS save");
-        System.out.println("5) CHA save");
-        String result = sc.nextLine();
-	System.out.println();
-        System.out.println("Save Roll: ");
-        this.saveRoll(result);
+        boolean keepGoing1 = true;
+	while (keepGoing1){
+          System.out.println("Please Enter Your Saving Roll: ");
+          System.out.println("0) STR save");
+          System.out.println("1) DEX save");
+          System.out.println("2) CON save");
+          System.out.println("3) INT save");
+          System.out.println("4) WIS save");
+          System.out.println("5) CHA save");
+          String result = sc.nextLine();
+	        System.out.println();
+	        if (result.matches("(?i)0|1|2|3|4|5")){
+            System.out.println("Save Roll: ");
+            this.saveRoll(result);
+	          keepGoing1 = false;
+	        } else {
+            System.out.println("Error. Invalid Input.");
+	        }// end if
+	      }// end while
       } else if (userChoice.equals("2")){
-        System.out.println("Which Ability Check Would You Like to Perform?");
+	      int result;
+	      boolean keepGoing1 = true;
+	      while (keepGoing1){
+	        try {
+            System.out.println("Which Ability Check Would You Like to Perform?");
         //str based
-        System.out.println("0) Athletics");
+            System.out.println("0) Athletics");
         //dex based
-        System.out.println("1) Acrobatics");
-        System.out.println("2) Sleight of Hand");
-        System.out.println("3) Stealth");
+            System.out.println("1) Acrobatics");
+            System.out.println("2) Sleight of Hand");
+            System.out.println("3) Stealth");
         //int based
-        System.out.println("4) Arcana");
-        System.out.println("5) History");
-        System.out.println("6) Investigation");
-        System.out.println("7) Nature");
-        System.out.println("8) Religion");
+            System.out.println("4) Arcana");
+            System.out.println("5) History");
+            System.out.println("6) Investigation");
+            System.out.println("7) Nature");
+            System.out.println("8) Religion");
         //wis based
-        System.out.println("9) Animal Handling");
-        System.out.println("10) Insight");
-        System.out.println("11) Medicine");
-        System.out.println("12) Perception");
-        System.out.println("13) Survival");
+            System.out.println("9) Animal Handling");
+            System.out.println("10) Insight");
+            System.out.println("11) Medicine");
+            System.out.println("12) Perception");
+            System.out.println("13) Survival");
         //cha based
-        System.out.println("14) Deception");
-        System.out.println("15) Intimidation");
-        System.out.println("16) Performance");
-        System.out.println("17) Persuasion");
-        int result = sc.nextInt();
-	System.out.println();
-        System.out.println("Ability Roll: ");
-        this.abilityRoll(result);
+            System.out.println("14) Deception");
+            System.out.println("15) Intimidation");
+            System.out.println("16) Performance");
+            System.out.println("17) Persuasion");
+            result = sc.nextInt();
+            if (result >= 0 && result < 18){
+	            System.out.println();
+              System.out.println("Ability Roll: ");
+              this.abilityRoll(result);
+              keepGoing1 = false;
+            } else {
+              System.out.println("Error, Invalid Input.");
+            }// end if
+	        } catch (Exception e){
+	          System.out.println("Error, Invalid Input.");
+	          sc.nextLine();
+	        }// end try catch
+        }// end while
       } else if (userChoice.equals("3")){
 	System.out.println("Dice Roll: ");
         this.dice.getInfo();
